@@ -1,0 +1,27 @@
+name: macOS CI
+
+on:
+  push:
+    branches: ["main", "master", "develop"]
+  pull_request:
+    branches: ["main", "master", "develop"]
+
+jobs:
+  build-and-test:
+    name: Build & Selftest (macOS)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install unar (RAR1-RAR5 decompression engine)
+        run: brew install unar
+
+      - name: Build TomeZip.app & CLI (Release)
+        run: |
+          chmod +x scripts/build-app.sh
+          ./scripts/build-app.sh
+
+      - name: Run automated selftest suite
+        run: .build/release/tomezip selftest

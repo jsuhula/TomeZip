@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Swift Package Manager & Xcode
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+xcuserdata/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.xcuserstate
+
+# Artefactos generados de compilación y empaquetado
+MacRAR.app/
+*.app/
+AppIcon.iconset/
+dist/
+*.dmg
+*.zip
+*.tar.gz
+*.macrar-rev.json
+
+# Logs y temporales
+*.log
+tmp/
+.env
